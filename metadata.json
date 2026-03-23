@@ -1,0 +1,7 @@
+{
+  "name": "Smart Budget Shopping Assistant",
+  "description": "An intelligent shopping cart that helps you stay on budget by tracking your expenses in real-time. Scan items, see your total update instantly, and get smart alerts and saving suggestions powered by Gemini if you go over your limit. Includes a full admin panel to manage product inventory.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

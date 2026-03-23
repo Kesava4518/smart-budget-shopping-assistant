@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Budget Shopping Assistant</title>
+    <meta name="theme-color" content="#10B981" />
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlNtYXJ0IEJ1ZGdldCBTaG9wcGluZyBBc3Npc3RhbnQiLAogICJzaG9ydF9uYW1lIjogIlNtYXJ0U2hvcHBlciIsCiAgImRlc2NyaXB0aW9uIjogIkFuIGludGVsbGlnZW50IHNob3BwaW5nIGNhcnQgdGhhdCBoZWxwcyB5b3Ugc3RheSBvbiBidWRnZXQgYnkgdHJhY2tpbmcgeW91ciBleHBlbnNlcyBpbiByZWFsLXRpbWUuIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJ0aGVtZV9jb2xvciI6ICIjMTBCOTgxIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRjlGQUZCIgp9">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#10B981', // Emerald 500
+              secondary: '#059669', // Emerald 600
+              accent: '#F59E0B', // Amber 500
+              danger: '#EF4444', // Red 500
+            },
+            keyframes: {
+              'slide-in-right': {
+                '0%': { transform: 'translateX(100%)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' },
+              },
+              'scan-line': {
+                '0%': { top: '0' },
+                '100%': { top: '100%' },
+              },
+            },
+            animation: {
+              'slide-in-right': 'slide-in-right 0.5s ease-out forwards',
+              'scan-line': 'scan-line 2.5s ease-in-out infinite alternate',
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        
+        /* Target specific print areas */
+        #bill-to-print, #bill-to-print *,
+        #barcodes-to-print, #barcodes-to-print * {
+          visibility: visible;
+        }
+
+        /* Position the print container to cover the page */
+        #bill-to-print, #barcodes-to-print {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          margin: 0;
+          padding: 20px;
+          background-color: white;
+          display: block !important; /* Override hidden class */
+          z-index: 9999;
+        }
+        
+        #barcodes-to-print {
+           display: grid !important;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 1rem;
+        }
+
+        .no-print {
+            display: none !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<!-- Barcode Generation Library -->
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+<!-- ZIP Library for Batch Download -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
